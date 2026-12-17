@@ -8,36 +8,18 @@ jobs:
     name: JOB1
     runs-on: ubuntu-latest
     steps:
-      - name: Running single command in job1
-        run: echo "HI this is my first job"
-      - name: Check the os version
-        run: cat /etc/os-release
-      - name: sleep adding
-        run: sleep 20
-  job2:
-    name: JOB2
-    runs-on: ubuntu-latest
-    steps:
-      - name: checking the host name for runner
-        run: hostname
-      - name: Running multiple commands
+      - name: step1 Run commands
         run: |
-          echo "Hi from Nitin"
-          echo "current time is"
-          sleep 20
-    
-  job3:
-    name: JOB3
-    needs: job1
-    runs-on: ubuntu-latest
-    steps:
-      - name: job with single dependency
-        run: sleep 10
-  job4:
-    name: JOB4
-    needs: [job1,job2,job3]
-    runs-on: ubuntu-latest
-    steps:
-      - name: job with multiple dependency
-        run: sleep 10
+          pwd
+          ls -ltr
+          hostname
+      - name: step2 checkout
+        uses: actions/checkout@v7
+      - name: step3
+        run: |
+          pwd
+          ls -ltr
+          hostname
+      
+        
 

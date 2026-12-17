@@ -1,5 +1,8 @@
 name: my_first_workflow
-on: push
+on:
+  workflow_dispatch: 
+  push:
+  
 jobs:
   job1:
     name: JOB1

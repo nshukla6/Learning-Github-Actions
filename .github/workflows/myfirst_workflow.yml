@@ -9,3 +9,17 @@ jobs:
         run: echo "HI this is my first job"
       - name: Check the os version
         run: cat /etc/os-release
+      - name: sleep adding
+        run: sleep 20
+  job2:
+    name: JOB2
+    runs-on: ubuntu-latest
+    steps:
+      - name: checking the host name for runner
+        run: hostname
+      - name: Running multiple commands
+        run: |
+          echo "Hi from Nitin"
+          echo "current time is"
+          sleep 20
+   

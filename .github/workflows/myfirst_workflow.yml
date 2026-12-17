@@ -1,0 +1,11 @@
+name: my_first_workflow
+on: push
+jobs:
+  job1:
+    name: JOB1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Running single command in job1
+        run: echo "HI this is my first job"
+      - name: Check the os version
+        run: cat /etc/os-release

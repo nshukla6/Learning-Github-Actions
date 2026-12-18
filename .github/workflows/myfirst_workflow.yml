@@ -2,8 +2,6 @@ name: my_first_workflow
 on:
   push:
     branches:
-      - dev
-      - 'feature-*'
       - main
   pull_request:
     branches:
@@ -34,7 +32,14 @@ jobs:
           name: upload a single file
           path: ./myartifact.txt
       - name: exit job
-        run: exit 1
+        run: exit 0
+  job2:
+    name: JOB2
+    runs-on: ubuntu-latest
+    steps:
+      - name: new job2 to test
+        run: pwd
+  
         
       
         

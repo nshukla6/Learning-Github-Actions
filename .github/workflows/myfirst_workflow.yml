@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Referring environment variables
-        run: echo "running deployment on ${{ vars.HOST }} using {{ vars.USER }}"
+        run: echo "running deployment on ${{ vars.HOST }} using ${{ vars.USER }}"
       - name: Refering secrets
         run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}"
     environment: 
@@ -81,7 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Referring environment variables
-        run: echo "running deployment on ${{ vars.HOST }} using {{ vars.USER }}"
+        run: echo "running deployment on ${{ vars.HOST }} using ${{ vars.USER }}"
       - name: Refering secrets
         run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}"
     environment: 

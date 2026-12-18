@@ -17,9 +17,15 @@ jobs:
         uses: actions/checkout@v7
       - name: step3
         run: |
-          pwd
+          echo "hello how are you" >> myartifact.txt
           ls -ltr
           hostname
+      - name: upload single file
+        uses: actions/upload-artifact@v7
+        with:
+          name: upload a single file
+          path: ./myartifact.txt
+        
       
         
 

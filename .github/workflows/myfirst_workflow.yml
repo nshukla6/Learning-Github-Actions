@@ -33,6 +33,8 @@ jobs:
         with:
           name: upload a single file
           path: ./myartifact.txt
+      - name: exit job
+        run: exit 1
         
       
         

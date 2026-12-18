@@ -72,7 +72,8 @@ jobs:
         run: echo "running deployment on ${{ vars.HOST }} using {{ vars.USER }}"
       - name: Refering secrets
         run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}"
-    environment: STAGING
+    environment: 
+      name: STAGING
 
   production:
     name: Prod DEPLOYMENT
@@ -82,7 +83,8 @@ jobs:
         run: echo "running deployment on ${{ vars.HOST }} using {{ vars.USER }}"
       - name: Refering secrets
         run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}"
-    environment: PROD
+    environment: 
+      name: PROD
         
       
         

@@ -74,7 +74,7 @@ jobs:
         run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}"
     environment: 
       name: STAGING
-    if: github.ref == 'refs/heads/dev'
+    if: github.head_ref == 'refs/heads/dev'
 
   production:
     name: Prod DEPLOYMENT
@@ -86,7 +86,7 @@ jobs:
         run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}"
     environment: 
       name: PROD
-    if: github.ref == 'refs/heads/main'
+    if: github.head_ref == 'refs/heads/main'
         
       
         

@@ -61,7 +61,7 @@ jobs:
           echo "trigerred by ${{ github.event_name }}
           echo "changes added by ${{ github.actor }} in branch ${{ github.ref_name }} branch"
           echo "running in ${{ runner.os }}
-          echo "job id is ${{ job.check_run_id }}
+          echo "job id is ${{ job.check_run_id }}"
     
   
         

@@ -1,7 +1,12 @@
 name: my_first_workflow
 on:
-  workflow_dispatch: 
   push:
+    branches:
+      - dev
+      - 'feature-*'
+      - main
+      
+    
   
 jobs:
   job1:

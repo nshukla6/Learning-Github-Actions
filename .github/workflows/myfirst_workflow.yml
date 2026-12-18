@@ -48,6 +48,10 @@ jobs:
         run: |
           echo "[INFO] Running Deployment for $ENV_TYPE with user $APP_USER"
           echo "[INFO] Running APP on port $APP_PORT"
+      - name: working with secrets
+        run: |
+          echo "My secret is ${{ secrets.APP_PASSWORD}}"
+      
   
         
       

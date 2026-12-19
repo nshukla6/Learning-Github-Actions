@@ -6,88 +6,83 @@ on:
   pull_request:
     branches:
       - main
-env:
-  ENV_TYPE: DEV
-  APP_USER: NITIN
-  APP_PORT: 80
-  
-      
-    
-  
 jobs:
-  job1:
-    name: JOB1
+  unit-tests:
+    name: Running Unit test
     runs-on: ubuntu-latest
     steps:
-      - name: step1 Run commands
-        run: |
-          pwd
-          ls -ltr
-          hostname
-      - name: step2 checkout
+      - name: checkout code
         uses: actions/checkout@v7
-      - name: step3
+      - name: python setup ready
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
         run: |
-          echo "hello how are you" >> myartifact.txt
-          ls -ltr
-          hostname
-      - name: upload single file
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run Unit tests
+        run: |
+          mkdir -p reports
+          pytest --junitxml=reports/test-results.xml --cov=. --cov-report=xml:reports/coverage.xml --cov-report=term
+      - name: upload code coverage report
+        if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: upload a single file
-          path: ./myartifact.txt
-      - name: exit job
-        run: exit 0
-  job2:
-    name: JOB2
-    runs-on: ubuntu-latest
-    steps:
-      - name: new job2 to test
-        run: pwd
-      - name: Accessing env variables
-        run: |
-          echo "[INFO] Running Deployment for $ENV_TYPE with user $APP_USER"
-          echo "[INFO] Running APP on port $APP_PORT"
-      - name: working with secrets
-        run: |
-          echo "My secret is ${{ secrets.APP_PASSWORD}}"
-  
-  job3:
-    name: JOB3
-    runs-on: ubuntu-latest
-    steps:
-      - name: context variables testing
-        run: |
-          echo "trigerred by ${{ github.event_name }}
-          echo "changes added by ${{ github.actor }} in branch ${{ github.ref_name }} branch"
-          echo "running in ${{ runner.os }}
-          echo "job id is ${{ job.check_run_id }}"
-  
-    
-  staging:
-    name: STAGE DEPLOYMENT
-    runs-on: ubuntu-latest
-    steps:
-      - name: Referring environment variables
-        run: echo "running deployment on ${{ vars.HOST }} using ${{ vars.USER }}"
-      - name: Refering secrets
-        run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}"
-    environment: 
-      name: STAGING
-    if: github.head_ref == 'dev'
-
-  production:
-    name: Prod DEPLOYMENT
-    runs-on: ubuntu-latest
-    steps:
-      - name: Referring environment variables
-        run: echo "running deployment on ${{ vars.HOST }} using ${{ vars.USER }}"
-      - name: Refering secrets
-        run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}"
-    environment: 
-      name: PROD
-    if: github.head_ref == 'main'
-        
+          name: unit-test-coverage-report
+          path: reports/
       
-        
+  codeql:
+    name: codeql security scan
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      security-events: write
+      contents: read
+    strategy:
+      matrix: 
+        language: ['python']
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7
+      - name: initialize codeql
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{matrix.language}}
+      - name: run codeql analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: security
+  sonarqube:
+    name: SonarQube
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+      - name: download coverage report
+        uses: actions/download-artifact@v7
+        with:
+          name: unit-test-coverage-report
+          path: reports/
+      - name: Cache SonarQube packages
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: SonarQube Quality gate check
+        uses: sonarsource/sonarqube-quality-gate-action@master
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
+          
+          
+      
+    
+  

@@ -31,11 +31,11 @@ jobs:
         with:
           name: unit-test-coverage-report
           path: reports/
-      # - name: download coverage report
-      #   uses: actions/download-artifact@v7
-      #   with:
-      #     name: unit-test-report
-      #     path: reports/
+      - name: download coverage report
+        uses: actions/download-artifact@v7
+        with:
+          name: unit-test-coverage-report
+          path: reports/
   codeql:
     name: codeql security scan
     runs-on: ubuntu-latest
